@@ -1,0 +1,23 @@
+lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: lakehouse
+      password: lakehouse_secret
+      dbname: lakehouse
+      schema: dbt_dev
+      threads: 4
+      connect_timeout: 10
+    prod:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: lakehouse
+      password: lakehouse_secret
+      dbname: lakehouse
+      schema: dbt_prod
+      threads: 4
+      connect_timeout: 10

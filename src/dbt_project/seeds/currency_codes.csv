@@ -1,0 +1,16 @@
+currency_code,currency_name,region,is_major_currency
+USD,US Dollar,North America,true
+EUR,Euro,Europe,true
+GBP,British Pound,Europe,true
+JPY,Japanese Yen,Asia Pacific,true
+CAD,Canadian Dollar,North America,true
+AUD,Australian Dollar,Asia Pacific,true
+CHF,Swiss Franc,Europe,true
+CNY,Chinese Yuan,Asia Pacific,true
+MXN,Mexican Peso,Latin America,false
+BRL,Brazilian Real,Latin America,false
+INR,Indian Rupee,Asia Pacific,false
+SEK,Swedish Krona,Europe,false
+NOK,Norwegian Krone,Europe,false
+SGD,Singapore Dollar,Asia Pacific,false
+HKD,Hong Kong Dollar,Asia Pacific,false

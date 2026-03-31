@@ -1,0 +1,21 @@
+merchant_id,category_name,category_code,risk_weight
+merch-0001,Grocery Stores,5411,0.10
+merch-0002,Eating Places & Restaurants,5812,0.20
+merch-0003,Fast Food Restaurants,5814,0.18
+merch-0004,Drinking Places,5813,0.35
+merch-0005,Drug Stores & Pharmacies,5912,0.12
+merch-0006,Service Stations,5541,0.22
+merch-0007,Clothing Stores,5651,0.25
+merch-0008,Furniture & Home Furnishings,5712,0.28
+merch-0009,Electronics Stores,5732,0.30
+merch-0010,Sporting Goods Stores,5941,0.27
+merch-0011,Book Stores,5942,0.15
+merch-0012,Jewelry Stores,5944,0.45
+merch-0013,Hardware Stores,5251,0.20
+merch-0014,Auto Parts Dealers,5533,0.23
+merch-0015,Department Stores,5311,0.22
+merch-0016,Discount Stores,5310,0.18
+merch-0017,Online Marketplaces,5999,0.32
+merch-0018,Travel Agencies,4722,0.40
+merch-0019,Hotels & Lodging,7011,0.38
+merch-0020,Health & Beauty Spas,7298,0.30

@@ -1,0 +1,36 @@
+name: 'lakehouse'
+version: '1.0.0'
+config-version: 2
+
+# The profile referenced here must exist in profiles.yml (or ~/.dbt/profiles.yml).
+# When running locally pass --profiles-dir . to load the bundled profiles.yml.
+profile: 'lakehouse'
+
+# ── Directory layout ──────────────────────────────────────────────────────────
+model-paths:    ["models"]
+seed-paths:     ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths:     ["tests"]
+analysis-paths: ["analyses"]
+macro-paths:    ["macros"]
+
+target-path:  "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# ── Model configurations ──────────────────────────────────────────────────────
+# Hierarchy: project defaults → folder-level config → model-level config.
+# More-specific configs win.
+models:
+  lakehouse:
+    staging:
+      +materialized: view
+      +tags: ['staging']
+
+    intermediate:
+      +materialized: view
+
+    marts:
+      +materialized: table
+      +tags: ['mart']

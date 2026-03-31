@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: mart_user_cohorts
+    description: >
+      Retention analysis at the weekly cohort level.
+      One row per (user_id, session_date).  cohort_week is the ISO week start of
+      each session; weeks_since_first_seen tracks how many weeks have passed since
+      the user's first observed session.  is_retained mirrors is_active_user and
+      cumulative_conversions is a running total ordered by date.
+    columns:
+      - name: user_id
+        description: Unique user identifier.
+        tests:
+          - not_null
+
+      - name: session_date
+        description: Calendar date of this session row.
+        tests:
+          - not_null
+
+      - name: cohort_week
+        description: >
+          DATE_TRUNC('week', session_date) — Monday-anchored ISO week start date
+          used to group users into weekly cohorts.
+        tests:
+          - not_null
+
+      - name: weeks_since_first_seen
+        description: >
+          Integer number of full weeks elapsed between the user's first observed
+          session_date and the current session_date.  0 = acquisition week.
+        tests:
+          - not_null
+
+      - name: is_retained
+        description: True when the user was active (total_events >= 3) on this date.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+
+      - name: cumulative_conversions
+        description: >
+          Running sum of conversion_events for this user, ordered by session_date.
+          Captures the user's total conversions up to and including this date.
+        tests:
+          - not_null
+
+  - name: mart_merchant_health
+    description: >
+      One row per merchant showing their most recent 30-day rolling health snapshot.
+      Designed for merchant risk dashboards and operational monitoring.
+      snapshot_date is the merchant's latest transaction date in the source data.
+    columns:
+      - name: merchant_id
+        description: Unique merchant identifier.
+        tests:
+          - not_null
+          - unique
+
+      - name: snapshot_date
+        description: The most recent transaction date for this merchant in the source.
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: Timestamp of the most recent mart rebuild; used by the SCD snapshot strategy.
+        tests:
+          - not_null
+
+      - name: avg_daily_volume_30d
+        description: >
+          Rolling 30-day average of daily total_volume_usd, ending on snapshot_date.
+        tests:
+          - not_null
+
+      - name: volume_trend
+        description: >
+          Percentage change in average daily volume: last 7 days vs the prior 7 days
+          (days 8–14 before snapshot_date).  NULL when fewer than 8 days of history
+          are available for the merchant.
+
+      - name: avg_flagged_rate_30d
+        description: Rolling 30-day average of the daily velocity flagged_rate.
+        tests:
+          - not_null
+
+      - name: risk_tier
+        description: >
+          Merchant risk classification derived from avg_flagged_rate_30d:
+          high (> 5 %), medium (> 2 %), low (≤ 2 %).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['high', 'medium', 'low']
+
+      - name: days_active_30d
+        description: >
+          Number of days in the trailing 30-day window on which the merchant had
+          at least one transaction.
+        tests:
+          - not_null

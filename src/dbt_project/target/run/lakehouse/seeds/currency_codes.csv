@@ -1,0 +1,14 @@
+
+    
+    
+    
+    create table "lakehouse"."dbt_dev"."currency_codes" ("currency_code" text,"currency_name" text,"region" text,"is_major_currency" boolean)
+  ;
+    -- dbt seed --
+    
+          insert into "lakehouse"."dbt_dev"."currency_codes" ("currency_code", "currency_name", "region", "is_major_currency") values
+          (%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s)
+      
+
+;
+  

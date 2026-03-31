@@ -1,0 +1,14 @@
+
+    
+    
+    
+    create table "lakehouse"."dbt_dev"."merchant_categories" ("merchant_id" text,"category_name" text,"category_code" integer,"risk_weight" float8)
+  ;
+    -- dbt seed --
+    
+          insert into "lakehouse"."dbt_dev"."merchant_categories" ("merchant_id", "category_name", "category_code", "risk_weight") values
+          (%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s),(%s,%s,%s,%s)
+      
+
+;
+  
